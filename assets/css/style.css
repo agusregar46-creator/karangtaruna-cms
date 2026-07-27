@@ -315,7 +315,7 @@ img{
     align-items:center;
 
     background-size:cover;
-    background-position:center;
+    background-position:center 75%;
     background-repeat:no-repeat;
 }
 
