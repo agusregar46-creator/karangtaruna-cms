@@ -296,93 +296,45 @@ img{
 /* ================= HERO ================= */
 
 .hero{
-
-    margin-top:76px;
-
+    margin-top:75px;
 }
 
 .hero-slide{
-
     position:relative;
-
     height:650px;
 
     display:flex;
-
+    justify-content:center;
     align-items:center;
 
-    justify-content:center;
-
     background-size:cover;
-
-    background-position:center;
-
+    background-position:center center;
     background-repeat:no-repeat;
-
 }
 
 .hero1{
-
-    background-image:url("assets/img/hero.jpeg");
-
+    background:url("../img/hero.jpg") center/cover no-repeat;
 }
 
 .hero2{
-
-    background-image:url("assets/img/hero.jpeg");
-
+    background:url("../img/hero.jpeg") center/cover no-repeat;
 }
 
 .hero3{
-
-    background-image:url("assets/img/hero.jpeg");
-
+    background:url("../img/hero.jpeg") center/cover no-repeat;
 }
 
 .overlay{
-
     position:absolute;
-
     inset:0;
-
     background:rgba(0,0,0,.45);
-
 }
 
 .hero-content{
-
     position:relative;
-
-    z-index:2;
-
-    color:white;
-
-}
-
-.hero-content h1{
-
-    font-size:60px;
-
-    font-weight:700;
-
-    margin-bottom:20px;
-
-}
-
-.hero-content p{
-
-    font-size:22px;
-
-    margin-bottom:30px;
-
-}
-
-.hero-content .btn{
-
-    padding:15px 40px;
-
-    border-radius:50px;
-
+    z-index:10;
+    color:#fff;
+    text-align:center;
 }
 
 /* Responsive */
