@@ -300,20 +300,15 @@ img{
 }
 
 .hero-slide{
-    position:relative;
-    height:650px;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 
-    background-size:cover;
-    background-position:center center;
-    background-repeat:no-repeat;
 }
 
 .hero1{
-    background:url("../img/hero.jpg") center/cover no-repeat;
+    background:url("../img/hero.jpeg") center/cover no-repeat;
 }
 
 .hero2{
