@@ -315,7 +315,7 @@ img{
     align-items:center;
 
     background-size:cover;
-    background-position:center 75%;
+    background-position:center 80%;
     background-repeat:no-repeat;
 }
 
@@ -402,7 +402,7 @@ img{
 .heroSwiper,
 .hero-slide{
 
-    height:450px;
+    height:300px;
 
 }
 
