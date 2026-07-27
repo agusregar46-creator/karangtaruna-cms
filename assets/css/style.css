@@ -293,37 +293,119 @@ img{
     color:#FFD54F !important;
 }
 
-/* ==========================================
-   HERO
-========================================== */
+/* ================= HERO ================= */
 
 .hero{
 
-    min-height:550px;
+    margin-top:76px;
+
+}
+
+.hero-slide{
+
+    position:relative;
+
+    height:650px;
 
     display:flex;
+
     align-items:center;
 
-    background:#f8f9fa;
+    justify-content:center;
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
 
 }
 
-.hero h1{
+.hero1{
 
-    font-size:55px;
-    font-weight:bold;
+    background-image:url("assets/img/hero.png");
 
 }
 
-.hero p{
+.hero2{
+
+    background-image:url("assets/img/hero.png");
+
+}
+
+.hero3{
+
+    background-image:url("assets/img/hero.png");
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    color:white;
+
+}
+
+.hero-content h1{
+
+    font-size:60px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
 
     font-size:22px;
 
+    margin-bottom:30px;
+
 }
 
-.hero .btn{
+.hero-content .btn{
 
-    margin-top:20px;
+    padding:15px 40px;
+
+    border-radius:50px;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero-slide{
+
+    height:500px;
+
+}
+
+.hero-content h1{
+
+    font-size:34px;
+
+}
+
+.hero-content p{
+
+    font-size:18px;
+
+}
 
 }
 
