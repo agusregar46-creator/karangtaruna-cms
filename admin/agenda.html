@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kelola Agenda</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/css/admin.css">
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+<div class="sidebar">
+
+<h3>Karang Taruna</h3>
+
+<hr>
+
+<a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+<a href="pengurus.html"><i class="fas fa-users"></i> Pengurus</a>
+<a href="berita.html"><i class="fas fa-newspaper"></i> Berita</a>
+<a href="agenda.html" class="active"><i class="fas fa-calendar"></i> Agenda</a>
+<a href="galeri.html"><i class="fas fa-image"></i> Galeri</a>
+<a href="setting.html"><i class="fas fa-cog"></i> Setting</a>
+
+</div>
+
+<div class="content">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>Kelola Agenda</h2>
+
+<button class="btn btn-success"
+data-bs-toggle="modal"
+data-bs-target="#modalAgenda">
+
+<i class="fas fa-plus"></i>
+Tambah Agenda
+
+</button>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead class="table-success">
+
+<tr>
+
+<th>No</th>
+<th>Poster</th>
+<th>Nama Agenda</th>
+<th>Tanggal</th>
+<th>Jam</th>
+<th>Lokasi</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody id="agendaTable">
+
+<tr>
+
+<td colspan="7" class="text-center">
+
+Loading...
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal fade" id="modalAgenda">
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Agenda</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<div class="modal-body">
+
+<input
+id="nama"
+class="form-control mb-3"
+placeholder="Nama Agenda">
+
+<input
+type="date"
+id="tanggal"
+class="form-control mb-3">
+
+<input
+type="time"
+id="jam"
+class="form-control mb-3">
+
+<input
+id="lokasi"
+class="form-control mb-3"
+placeholder="Lokasi">
+
+<textarea
+id="deskripsi"
+rows="5"
+class="form-control mb-3"
+placeholder="Deskripsi"></textarea>
+
+<input
+id="poster"
+class="form-control"
+placeholder="URL Poster">
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Batal
+
+</button>
+
+<button
+class="btn btn-success"
+onclick="simpanAgenda()">
+
+Simpan
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/helper.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/agenda.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/auth.js"></script>
+
+<script>
+checkLogin();
+</script>
+
+</body>
+
+</html>

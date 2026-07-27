@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Kelola Pengurus</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/admin.css">
+
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h3>Karang Taruna</h3>
+
+        <hr>
+
+        <a href="dashboard.html">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+
+        <a href="pengurus.html" class="active">
+            <i class="fas fa-users"></i> Pengurus
+        </a>
+
+        <a href="berita.html">
+            <i class="fas fa-newspaper"></i> Berita
+        </a>
+
+        <a href="agenda.html">
+            <i class="fas fa-calendar"></i> Agenda
+        </a>
+
+        <a href="galeri.html">
+            <i class="fas fa-image"></i> Galeri
+        </a>
+
+        <a href="program.html">
+            <i class="fas fa-list"></i> Program
+        </a>
+
+        <a href="setting.html">
+            <i class="fas fa-cog"></i> Setting
+        </a>
+
+    </div>
+
+    <!-- Content -->
+    <div class="content flex-grow-1 p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="mb-1">Kelola Pengurus</h2>
+
+                <small class="text-muted">
+                    Manajemen data pengurus Karang Taruna
+                </small>
+
+            </div>
+
+            <button
+                class="btn btn-success"
+                data-bs-toggle="modal"
+                data-bs-target="#modalPengurus">
+
+                <i class="fas fa-plus"></i>
+                Tambah Pengurus
+
+            </button>
+
+        </div>
+
+        <div class="row mb-3">
+
+            <div class="col-md-4">
+
+                <input
+                    type="text"
+                    id="searchPengurus"
+                    class="form-control"
+                    placeholder="Cari Nama Pengurus...">
+
+            </div>
+
+            <div class="col-md-8 text-end">
+
+                <span class="badge bg-success fs-6">
+
+                    Total :
+                    <span id="totalPengurus">0</span>
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-success text-center">
+
+                    <tr>
+
+                        <th width="60">No</th>
+                        <th width="100">Foto</th>
+                        <th>Nama</th>
+                        <th>Jabatan</th>
+                        <th width="170">Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="pengurusTable">
+
+                    <tr>
+
+                        <td colspan="5" class="text-center">
+
+                            Loading...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal -->
+
+<div
+class="modal fade"
+id="modalPengurus">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+
+Tambah Pengurus
+
+</h5>
+
+<button
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<input
+id="nama"
+class="form-control mb-3"
+placeholder="Nama">
+
+<input
+id="jabatan"
+class="form-control mb-3"
+placeholder="Jabatan">
+
+<input
+id="foto"
+class="form-control mb-2"
+placeholder="URL Foto"
+oninput="previewFoto()">
+
+<div class="text-center mb-3">
+
+<img
+id="previewFoto"
+src=""
+class="img-thumbnail"
+style="display:none;width:150px;height:150px;object-fit:cover;">
+
+</div>
+
+<input
+id="instagram"
+class="form-control mb-3"
+placeholder="Instagram">
+
+<input
+id="facebook"
+class="form-control mb-3"
+placeholder="Facebook">
+
+<input
+id="whatsapp"
+class="form-control"
+placeholder="WhatsApp">
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Batal
+
+</button>
+
+<button
+class="btn btn-success"
+onclick="simpanPengurus()">
+
+Simpan
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/helper.js"></script>
+<script src="../assets/js/api.js"></script>
+
+<script src="../assets/js/pengurus.js"></script>
+
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/auth.js"></script>
+
+<script>
+checkLogin();
+</script>
+
+<script>
+
+function previewFoto(){
+
+    const url = document.getElementById("foto").value;
+
+    const img = document.getElementById("previewFoto");
+
+    if(url){
+
+        img.src = url;
+        img.style.display = "block";
+
+    }else{
+
+        img.style.display = "none";
+
+    }
+
+}
+
+document.getElementById("searchPengurus").addEventListener("keyup", function(){
+
+    const keyword = this.value.toLowerCase();
+
+    const rows = document.querySelectorAll("#pengurusTable tr");
+
+    rows.forEach(row=>{
+
+        row.style.display =
+            row.innerText.toLowerCase().includes(keyword)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,251 @@
+:root{
+
+    --primary:#198754;
+    --primary-dark:#146c43;
+    --light:#f8f9fa;
+    --dark:#212529;
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Segoe UI',sans-serif;
+    background:#fff;
+    color:#333;
+
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    transition:.4s;
+
+}
+
+.navbar-brand{
+
+    font-weight:bold;
+
+}
+
+.nav-link{
+
+    margin-left:10px;
+    font-weight:500;
+
+}
+
+.nav-link:hover{
+
+    color:#ffc107 !important;
+
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("../img/hero.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+    font-weight:bold;
+
+}
+
+.hero p{
+
+    font-size:22px;
+
+    margin:20px 0;
+
+}
+
+.hero .btn{
+
+    padding:12px 35px;
+
+}
+
+/* SECTION */
+
+section{
+
+    padding:90px 0;
+
+}
+
+.section-title{
+
+    font-weight:bold;
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+}
+
+/* CARD */
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.card img{
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+/* PENGURUS */
+
+.foto-pengurus{
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+/* GALERI */
+
+.galeri{
+
+    overflow:hidden;
+
+}
+
+.galeri img{
+
+    transition:.4s;
+
+}
+
+.galeri:hover img{
+
+    transform:scale(1.1);
+
+}
+
+/* FOOTER */
+
+footer{
+
+    background:#198754;
+
+    color:white;
+
+    padding:50px 0;
+
+}
+
+footer a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+/* WA FLOAT */
+
+.wa{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:60px;
+
+    height:60px;
+
+    background:#25D366;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:30px;
+
+    text-decoration:none;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+
+    z-index:999;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+}
